@@ -16,7 +16,7 @@ function Preview({p}:{p:Project}){
     <img src={studio+p.image} loading={p.id==='01'?'eager':'lazy'} alt={p.title+' website preview'} width="1600" height="900" onError={()=>setFailed(true)}/>
   </a>
 }
-function Links({p,full=false}:{p:Project}){
+function Links({p,full=false}:{p:Project; full?:boolean}){
   return <div className="links">
     {!full && <a href={'#project/'+p.slug}>Read case study</a>}
     {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer">{p.status==='Demonstration'?'Open demo':'Visit website'}</a>}
