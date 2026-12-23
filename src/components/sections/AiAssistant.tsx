@@ -35,38 +35,26 @@ export const AiAssistant: React.FC = () => {
 
   const generateAnswer = (query: string): string => {
     const q = query.toLowerCase();
-    if (q.includes("zync")) return aiResponses.zync;
-    if (/invoice|n8n/.test(q)) return aiResponses.invoice;
-    if (/cafe|qr |dine/.test(q)) return aiResponses.cafe;
-    if (/services|automation|chatbot/.test(q)) return aiResponses.services;
-    if (q.includes("jivani") || q.includes("skin") || q.includes("clinic") || q.includes("doctor") || q.includes("ruchi")) {
-      return aiResponses.jivani || aiResponses.projects;
-    }
-    if (q.includes("ryqon") || q.includes("agency")) {
-      return aiResponses.ryqon || aiResponses.projects;
-    }
-    if (q.includes("praval") || q.includes("jewel") || q.includes("gold")) {
-      return aiResponses.praval || aiResponses.projects;
-    }
-    if (q.includes("mahadev") || q.includes("fitness") || q.includes("gym") || q.includes("body")) {
-      return aiResponses.mahadev || aiResponses.bodylab || aiResponses.projects;
-    }
-    if (q.includes("skill") || q.includes("tech") || q.includes("stack") || q.includes("tool") || q.includes("next") || q.includes("react")) {
-      return aiResponses.skills;
-    }
-    if (q.includes("project") || q.includes("built") || q.includes("portfolio") || q.includes("work")) {
-      return aiResponses.projects;
-    }
-    if (q.includes("contact") || q.includes("whatsapp") || q.includes("email") || q.includes("hire") || q.includes("reach") || q.includes("touch")) {
-      return aiResponses.contact;
-    }
-    if (q.includes("available") || q.includes("freelance") || q.includes("full-time") || q.includes("job")) {
-      return aiResponses.availability;
-    }
-    if (q.includes("design") || q.includes("ui") || q.includes("ux")) {
-      return aiResponses.design;
-    }
-    return "Thanks for asking! Dhruv is a Website Developer & Designer specializing in Next.js, React, TypeScript, Tailwind CSS, bespoke business web applications, and modern UI/UX. Contact him directly on WhatsApp at +91 8160925636 or email dhruvdobariya005@gmail.com.";
+    const answers: [RegExp,string][] = [
+      [/review|audit/, "review"],
+      [/price|pricing|cost|budget|quote|charge/, "price"],
+      [/timeline|how long|duration/, "timing"],
+      [/zync/, "zync"], [/invoice/, "invoice"], [/caf[eé]|\bqr\b|dine/, "cafe"],
+      [/jivani|skin/, "jivani"], [/ryqon/, "ryqon"],
+      [/praval|jewel|gold/, "praval"], [/mahadev|fitness|gym/, "mahadev"],
+      [/contact|email|whatsapp number|hire|reach|touch/, "contact"],
+      [/available|availability|freelance|full-time|job/, "availability"],
+      [/chatbot|chat bot|ai agent|whatsapp assistant/, "chatbot"],
+      [/n8n|automat|workflow|crm sync/, "automation"],
+      [/software|dashboard|custom crm/, "software"],
+      [/seo|search engine/, "seo"], [/branding|creative design|video editing/, "branding"],
+      [/maintenance|support/, "support"], [/service|offer/, "services"],
+      [/skill|tech|stack|tool|next\.js|react/, "skills"],
+      [/project|built|portfolio|work/, "projects"], [/design|\bui\b|\bux\b/, "design"],
+      [/whatsapp/, "contact"]
+    ];
+    const match = answers.find(([pattern])=>pattern.test(q));
+    return match ? aiResponses[match[1]] : "Ask about Dhruv’s projects, services, pricing, free website review or contact details.";
   };
 
   const handleSendMessage = (textToSend?: string) => {
@@ -128,8 +116,8 @@ const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
     <section id="ai-assistant" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       <SectionHeading
         index="04 // Interactive Q&A Assistant"
-        title="Explore Dhruv’s work & web stack."
-        subtitle="Interact with the virtual assistant to learn about live web projects, tech stacks, and development availability without leaving the page."
+        title="Ask about my work."
+        subtitle="Ask my virtual assistant about projects, services, website reviews or how to get in touch."
         align="center"
       />
 
@@ -238,7 +226,7 @@ const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Ask about Jivani Skin Clinic, Praval Jewels, web stack, contact..."
+            placeholder="Ask about websites, n8n, chatbots or pricing..."
             className="flex-1 bg-light-card/60 dark:bg-white/5 border border-light-border dark:border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-light-text dark:text-dark-text focus:outline-none focus:border-accent transition-colors placeholder:text-light-subtext/60 dark:placeholder:text-dark-subtext/60 font-sans"
           />
           <button

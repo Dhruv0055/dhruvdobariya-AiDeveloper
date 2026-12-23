@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "../ui/Icons";
 
 const navLinks = [
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
+  { name: "Services", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Assistant", href: "#ai-assistant" },
   { name: "Contact", href: "#contact" },

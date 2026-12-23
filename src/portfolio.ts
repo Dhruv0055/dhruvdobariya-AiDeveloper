@@ -280,3 +280,69 @@ export const projects = [
   },
 
 ]
+
+export const offerings = [
+  [
+    "Business websites",
+    "Landing pages",
+    "Web applications",
+    "Responsive frontend engineering",
+    "CMS & content configuration",
+    "Third-party API integrations"
+  ],
+  [
+    "Website design",
+    "Website redesign",
+    "User interface design",
+    "User experience design",
+    "Responsive mobile layouts",
+    "Interactive Figma prototypes"
+  ],
+  [
+    "Business workflow automation",
+    "n8n, Make and Zapier integrations",
+    "Lead capture & CRM syncing",
+    "Automated follow-up sequences",
+    "Webhook & API pipelines",
+    "Notification & reporting workflows"
+  ],
+  [
+    "Website AI chatbots",
+    "WhatsApp & messaging assistants",
+    "Lead qualification agents",
+    "Customer support automation",
+    "Knowledge-base grounding",
+    "Human handoff workflows"
+  ],
+  [
+    "Technical SEO audits",
+    "On-page optimization",
+    "Local SEO setup",
+    "Page speed & Core Web Vitals",
+    "Sitemap & schema markup",
+    "Search readiness improvements"
+  ],
+  [
+    "Custom CRM systems",
+    "Internal business dashboards",
+    "Booking & scheduling platforms",
+    "QR-based ordering systems",
+    "Database design & management",
+    "Custom API development"
+  ],
+  [
+    "Brand identity systems",
+    "Graphic design",
+    "Social media creatives",
+    "Video editing",
+    "Motion graphics",
+    "Digital content assets"
+  ],
+  [
+    "Website maintenance",
+    "Hosting & deployment support",
+    "Bug fixes & troubleshooting",
+    "Performance improvements",
+    "Content & feature updates"
+  ]
+]

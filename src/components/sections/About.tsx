@@ -10,18 +10,18 @@ const customEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const principles = [
   {
     number: "01",
-    title: "Scalable Web Architecture",
-    desc: "Engineering robust frontend and full-stack solutions with Next.js, React, and TypeScript for businesses."
+    title: "Web Design & Development",
+    desc: "I design in Figma and develop responsive websites with React and Next.js, from clinic booking pages to jewellery catalogues."
   },
   {
     number: "02",
-    title: "Business Websites",
-    desc: "Developing tailor-made web platforms for medical clinics, luxury brands, fitness centres, and high-growth digital agencies."
+    title: "AI Automation & Chatbots",
+    desc: "I connect forms to CRMs, automate follow-ups with n8n and build chatbots that answer questions and pass enquiries to your team."
   },
   {
     number: "03",
-    title: "Minimalist & Fluid UI Design",
-    desc: "Crafting modern typography hierarchy, calm whitespace, and natural spring motion so every interface feels effortless."
+    title: "Custom Software",
+    desc: "I build internal dashboards, booking systems and custom APIs. My QR café project shows how orders can go straight to the kitchen."
   }
 ];
 
@@ -47,10 +47,10 @@ export const About: React.FC = () => {
             I’m <strong className="text-light-text dark:text-dark-text font-semibold">Dhruv Dobariya</strong>, a web developer and UI designer in Surat, Gujarat. I build websites, custom software and AI workflows through Digitora Solutions.
           </p>
           <p>
-            My work focuses on what truly matters: <span className="text-light-text dark:text-dark-text font-medium">ultra-fast loading speeds, clean responsive layouts, intuitive user journeys, and reliable cloud backends</span>.
+            I start with the steps a customer takes to <span className="text-light-text dark:text-dark-text font-medium">find a service, ask a question or book a visit</span>. Then I connect those steps to the tools the business already uses.
           </p>
           <p>
-            Whether engineering platforms like <em>Jivani Skin Clinic</em>, <em>Mahadev Fitness Gym</em>, or <em>Praval Jewels</em>, I bring meticulous attention to every pixel and line of code.
+            For example, <em>Praval Jewels</em> lets visitors calculate jewellery prices and book a store visit. My <em>AI Invoice Processing Lab</em> checks invoice totals and flags mismatches for review.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-4">

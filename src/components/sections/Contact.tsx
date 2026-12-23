@@ -50,7 +50,7 @@ export const Contact: React.FC = () => {
     setIsSubmitting(true);
 
     // Format the inquiry into a clean WhatsApp message
-    const messageText = `👋 *New Inquiry from Portfolio Website*\n\n👤 *Name:* ${formData.name}\n✉️ *Email:* ${formData.email}\n💬 *Message:* ${formData.message}`;
+    const messageText = `*Project enquiry for Dhruv*\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Message:* ${formData.message}`;
     const whatsappUrl = `https://wa.me/918160925636?text=${encodeURIComponent(messageText)}`;
 
     // Open WhatsApp chat directly with the pre-filled message
@@ -71,8 +71,8 @@ export const Contact: React.FC = () => {
     <section id="contact" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         index="05 // Direct Contact"
-        title="Let's build something exceptional."
-        subtitle="Available for bespoke website development, custom business platforms, and modern UI/UX engineering. Reach out directly via WhatsApp or Email."
+        title="Tell me about your project."
+        subtitle="Planning a website, chatbot, workflow or custom app? Share your goals on WhatsApp or email. For a free website review, include your current URL."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -99,7 +99,7 @@ export const Contact: React.FC = () => {
                 {formattedPhone}
               </p>
               <p className="font-mono text-xs font-light text-light-subtext dark:text-dark-subtext mt-1">
-                Fastest response • Instant chat & inquiries
+                Project enquiries and website reviews
               </p>
             </div>
 
@@ -196,7 +196,7 @@ export const Contact: React.FC = () => {
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
                     href={`https://wa.me/918160925636?text=${encodeURIComponent(
-                      `👋 *New Inquiry from Portfolio Website*\n\n👤 *Name:* ${formData.name || "Client"}\n✉️ *Email:* ${formData.email || "Email"}\n💬 *Message:* ${formData.message || "Project details"}`
+                      `*Project enquiry for Dhruv*\n\n*Name:* ${formData.name || "Client"}\n*Email:* ${formData.email || "Email"}\n*Message:* ${formData.message || "Project details"}`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -258,7 +258,7 @@ export const Contact: React.FC = () => {
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me about your website project, timeline, or idea..."
+                    placeholder="What do you want to build or automate? Include your timeline and any relevant links."
                     className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card text-light-text dark:text-dark-text focus:outline-none focus:border-accent dark:focus:border-accent-light transition-colors text-sm font-sans resize-none"
                   />
                 </div>

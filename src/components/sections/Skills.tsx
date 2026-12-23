@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SectionHeading } from "../ui/SectionHeading";
-import { services, stack as toolsMarquee } from "../../portfolio";
+import { offerings, services, stack as toolsMarquee } from "../../portfolio";
 import { Workflow, ArrowRight, Layout, Database, PenTool, type LucideIcon } from "lucide-react";
 
 interface SkillTrack {
@@ -27,7 +27,7 @@ const skillTracks: SkillTrack[] = services.map(([category, description], i) => (
   id: i === 0 ? "frontend" : "service-"+i,
   category, description,
   subtitle: tools[i].slice(0,3).join(" • "),
-  tools: tools[i],
+  tools: offerings[i],
   icon: [Layout, PenTool, Workflow, Workflow, Layout, Database, PenTool, Database][i]
 }));
 
@@ -39,9 +39,9 @@ export const Skills: React.FC = () => {
   return (
     <section id="skills" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
-        index="02 // Technical Directory"
+        index="02 // Services & Skills"
         title="Services & technical skills."
-        subtitle="Explore the tools I use for each service."
+        subtitle="Open a service to see what’s included and the tools I use."
       />
 
       {/* Non-Boxy Line-Divided Directory List */}
@@ -83,7 +83,7 @@ export const Skills: React.FC = () => {
 
                 <div className="flex items-center gap-2 self-end sm:self-center">
                   <span className="text-xs font-mono text-light-subtext dark:text-dark-subtext group-hover:text-light-text dark:group-hover:text-dark-text transition-colors">
-                    {isOpen ? "Collapse" : "Explore tools"}
+                    {isOpen ? "Collapse" : "View details"}
                   </span>
                   <div className={`w-8 h-8 rounded-full border border-light-border dark:border-white/10 flex items-center justify-center transition-transform duration-300 ${
                     isOpen ? "rotate-90 bg-accent text-white border-accent" : "group-hover:border-accent text-light-subtext dark:text-dark-subtext"

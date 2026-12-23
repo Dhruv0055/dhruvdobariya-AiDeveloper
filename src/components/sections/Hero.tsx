@@ -1,3 +1,4 @@
+import { projects, services } from "../../portfolio";
 import React from "react";
 import { motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Bot } from "lucide-react";
@@ -38,18 +39,18 @@ export const Hero: React.FC = () => {
         <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-surface/50 dark:bg-dark-surface/50 backdrop-blur-md text-light-subtext dark:text-dark-subtext font-mono text-xs">
             
-            <span>Next.js 15 • React • TypeScript • Tailwind CSS • Modern UI/UX</span>
+            <span>React • Next.js • n8n • AI Chatbots • UI/UX</span>
           </div>
         </motion.div>
 
         {/* Main Headline */}
         <motion.div variants={itemVariants} className="space-y-3">
           <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-light-text dark:text-dark-text leading-[1.08]">
-            Building <br className="hidden sm:inline" />
+            I build <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-light-text via-accent to-light-text dark:from-white dark:via-blue-400 dark:to-neutral-400 font-normal">
-              websites, software
+              websites, chatbots
             </span>{" "}
-            & AI workflows.
+            & n8n workflows.
           </h1>
         </motion.div>
 
@@ -59,7 +60,7 @@ export const Hero: React.FC = () => {
           className="text-lg sm:text-xl md:text-2xl text-light-subtext dark:text-dark-subtext max-w-2xl font-light leading-relaxed"
         >
           Hi, I’m <span className="font-normal text-light-text dark:text-dark-text">Dhruv Dobariya</span>.
-          I’m a developer and designer based in Surat. I build websites for businesses and automate everyday tasks like checking invoices.
+          I help businesses capture enquiries, book appointments and follow up with customers through WhatsApp, email and CRM tools.
         </motion.p>
 
         {/* Action Buttons */}
@@ -94,7 +95,7 @@ export const Hero: React.FC = () => {
         >
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              5
+              {projects.filter(p => p.kind === "website").length}
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
               Websites
@@ -102,7 +103,7 @@ export const Hero: React.FC = () => {
           </div>
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              1
+              {projects.filter(p => p.kind === "n8n").length}
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
               n8n Workflow
@@ -110,7 +111,7 @@ export const Hero: React.FC = () => {
           </div>
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              1
+              {projects.filter(p => p.kind === "software").length}
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
               Software Project
@@ -118,7 +119,7 @@ export const Hero: React.FC = () => {
           </div>
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              8
+              {services.length}
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
               Services
