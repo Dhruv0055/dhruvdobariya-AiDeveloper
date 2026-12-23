@@ -2,7 +2,8 @@ export interface Project {
   id: string;
   title: string;
   tagline: string;
-  category: "Web Applications" | "AI & Agents" | "Creative Showcase";
+  category: "Web Applications" | "AI & Agents" | "Creative Showcase" | "Custom Software" | "n8n Workflows";
+  status?: string;
   featured: boolean;
   year: string;
   description: string;

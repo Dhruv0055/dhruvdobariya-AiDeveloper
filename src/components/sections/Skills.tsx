@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SectionHeading } from "../ui/SectionHeading";
-import { toolsMarquee } from "../../data/skills";
-import { Sparkles, ArrowRight, Layout, Database, PenTool, type LucideIcon } from "lucide-react";
+import { services, stack as toolsMarquee } from "../../portfolio";
+import { Workflow, ArrowRight, Layout, Database, PenTool, type LucideIcon } from "lucide-react";
 
 interface SkillTrack {
   id: string;
@@ -13,70 +13,23 @@ interface SkillTrack {
   description: string;
 }
 
-const skillTracks: SkillTrack[] = [
-  {
-    id: "frontend",
-    category: "Modern Web & Frontend Engineering",
-    subtitle: "React 19 • Next.js 15 • Tailwind CSS • TypeScript",
-    icon: Layout,
-    tools: [
-      "Next.js 15",
-      "React 19",
-      "TypeScript (Strict)",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Responsive Layouts",
-      "HTML5 & Web Standards"
-    ],
-    description: "Developing blazing fast, accessible, and tactile web interfaces with sub-second page loads, SEO optimization, and 60fps fluid animations."
-  },
-  {
-    id: "backend",
-    category: "Full-Stack & Cloud Architecture",
-    subtitle: "Node.js • Next.js API • Supabase • PostgreSQL",
-    icon: Database,
-    tools: [
-      "Node.js",
-      "Next.js Server Actions",
-      "PostgreSQL",
-      "Supabase",
-      "RESTful APIs",
-      "WebSockets Realtime",
-      "Vercel Cloud"
-    ],
-    description: "Engineering scalable backend endpoints, database schemas, secure authentication, and seamless real-time WebSocket synchronization."
-  },
-  {
-    id: "design",
-    category: "UI/UX & Design Systems",
-    subtitle: "Figma • Design Systems • Minimalist Aesthetics",
-    icon: PenTool,
-    tools: [
-      "Figma UI/UX",
-      "Design Systems",
-      "Typography Hierarchy",
-      "Responsive Mobile-First",
-      "Micro-Interactions",
-      "Editorial Layouts"
-    ],
-    description: "Designing quiet, high-conviction digital products with generous whitespace, refined editorial typography, and human-centered ergonomics."
-  },
-  {
-    id: "tools",
-    category: "Workflow & Developer Tooling",
-    subtitle: "Git • Vite • Performance Auditing • AI Productivity",
-    icon: Sparkles,
-    tools: [
-      "Git & GitHub",
-      "Vite & Build Optimization",
-      "Lighthouse & Web Vitals",
-      "Cross-Browser Testing",
-      "Claude & ChatGPT AI Tooling",
-      "Google Antigravity"
-    ],
-    description: "Utilizing modern developer tooling, automated version control, and AI-accelerated workflows to ship clean, production-ready code faster."
-  }
+const tools = [
+  ["React", "Next.js", "JavaScript", "TypeScript", "Vercel"],
+  ["Figma", "Prototyping", "Responsive layouts"],
+  ["n8n", "Make", "Python", "Gemini"],
+  ["OpenAI", "Gemini", "n8n"],
+  ["Technical SEO", "On-page SEO", "Performance audits"],
+  ["Node.js", "Java", "Spring Boot", "MySQL", "Supabase"],
+  ["Figma", "Video editing", "Motion graphics"],
+  ["Vercel", "Hosting", "Bug fixes"]
 ];
+const skillTracks: SkillTrack[] = services.map(([category, description], i) => ({
+  id: i === 0 ? "frontend" : "service-"+i,
+  category, description,
+  subtitle: tools[i].slice(0,3).join(" • "),
+  tools: tools[i],
+  icon: [Layout, PenTool, Workflow, Workflow, Layout, Database, PenTool, Database][i]
+}));
 
 const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -87,8 +40,8 @@ export const Skills: React.FC = () => {
     <section id="skills" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         index="02 // Technical Directory"
-        title="Curated technical & web engineering stack."
-        subtitle="Specialized in crafting high-performance modern websites, robust full-stack architectures, and fluid digital interfaces."
+        title="Services & technical skills."
+        subtitle="Explore the tools I use for each service."
       />
 
       {/* Non-Boxy Line-Divided Directory List */}
@@ -185,7 +138,7 @@ export const Skills: React.FC = () => {
               key={idx}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold text-light-text dark:text-dark-text whitespace-nowrap bg-transparent hover:text-accent transition-colors"
             >
-              <Sparkles className="w-3 h-3 text-accent" />
+              
               {tool}
             </span>
           ))}

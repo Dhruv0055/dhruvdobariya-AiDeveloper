@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, type Variants } from "framer-motion";
-import { ArrowUpRight, Sparkles, Bot } from "lucide-react";
+import { ArrowUpRight, Bot } from "lucide-react";
 import { Magnetic } from "../ui/Magnetic";
 
 const customEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -37,7 +37,7 @@ export const Hero: React.FC = () => {
         {/* Top Tech Badge */}
         <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-surface/50 dark:bg-dark-surface/50 backdrop-blur-md text-light-subtext dark:text-dark-subtext font-mono text-xs">
-            <Sparkles className="w-3.5 h-3.5 text-accent" />
+            
             <span>Next.js 15 • React • TypeScript • Tailwind CSS • Modern UI/UX</span>
           </div>
         </motion.div>
@@ -45,11 +45,11 @@ export const Hero: React.FC = () => {
         {/* Main Headline */}
         <motion.div variants={itemVariants} className="space-y-3">
           <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-light-text dark:text-dark-text leading-[1.08]">
-            Architecting <br className="hidden sm:inline" />
+            Building <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-light-text via-accent to-light-text dark:from-white dark:via-blue-400 dark:to-neutral-400 font-normal">
-              modern web platforms
+              websites, software
             </span>{" "}
-            & quiet craft.
+            & AI workflows.
           </h1>
         </motion.div>
 
@@ -59,7 +59,7 @@ export const Hero: React.FC = () => {
           className="text-lg sm:text-xl md:text-2xl text-light-subtext dark:text-dark-subtext max-w-2xl font-light leading-relaxed"
         >
           Hi, I’m <span className="font-normal text-light-text dark:text-dark-text">Dhruv Dobariya</span>.
-          I design and develop high-conversion websites, modern full-stack web architectures, and seamless digital experiences with clean code and fluid motion.
+          I’m a developer and designer based in Surat. I build websites for businesses and automate everyday tasks like checking invoices.
         </motion.p>
 
         {/* Action Buttons */}
@@ -94,34 +94,34 @@ export const Hero: React.FC = () => {
         >
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              3+
+              5
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
-              Years Crafting
+              Websites
             </p>
           </div>
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              15+
+              1
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
-              Web Applications
+              n8n Workflow
             </p>
           </div>
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              &lt;100ms
+              1
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
-              Page Speed Load
+              Software Project
             </p>
           </div>
           <div>
             <p className="font-display font-light text-2xl sm:text-3xl text-light-text dark:text-dark-text">
-              100%
+              8
             </p>
             <p className="text-[11px] font-mono font-normal text-light-subtext dark:text-dark-subtext uppercase tracking-wider mt-1">
-              Responsive Design
+              Services
             </p>
           </div>
         </motion.div>

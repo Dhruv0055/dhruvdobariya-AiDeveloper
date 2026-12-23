@@ -117,6 +117,15 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        <div className="flex gap-4 flex-wrap pb-5 text-xs text-light-subtext dark:text-dark-subtext">
+          {[["privacy","Privacy policy","Vercel hosts the pages, Google Fonts supplies the typefaces and Digitora supplies the project images. These services receive browser requests, including your IP address. Email and WhatsApp open external apps. If you contact me, I use the information you send to discuss your enquiry. You can email me to request removal of your message."],["terms","Terms of use","These projects are shown for portfolio review. Brand names and creative assets belong to their respective owners. Please ask before reusing any work. Demos are for exploration only. Use sample information when trying them."],["refunds","Refund policy","This portfolio does not take payments. For commissioned work, payment and refund terms depend on the individual project agreement. Please email me with your project details if you have a billing question."]].map(([key,label,body])=><React.Fragment key={key}>
+            <button onClick={()=> (document.getElementById(key) as HTMLDialogElement).showModal()}>{label}</button>
+            <dialog id={key} className="m-auto max-w-md rounded-2xl bg-light-card dark:bg-dark-card text-light-text dark:text-dark-text p-6 backdrop:bg-black/60">
+              <h2 className="text-lg mb-4">{label}</h2><p className="text-sm leading-relaxed">{body}</p>
+              <form method="dialog"><button className="mt-5 text-accent">Close</button></form>
+            </dialog>
+          </React.Fragment>)}
+        </div>
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-light-subtext dark:text-dark-subtext">
           <p>© {new Date().getFullYear()} Dhruv Dobariya. Built with clean code & calm motion.</p>

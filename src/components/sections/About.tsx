@@ -11,11 +11,11 @@ const principles = [
   {
     number: "01",
     title: "Scalable Web Architecture",
-    desc: "Engineering robust frontend and full-stack solutions with Next.js, React, and TypeScript that load instantly and scale effortlessly."
+    desc: "Engineering robust frontend and full-stack solutions with Next.js, React, and TypeScript for businesses."
   },
   {
     number: "02",
-    title: "High-Conversion Business Websites",
+    title: "Business Websites",
     desc: "Developing tailor-made web platforms for medical clinics, luxury brands, fitness centres, and high-growth digital agencies."
   },
   {
@@ -30,8 +30,8 @@ export const About: React.FC = () => {
     <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         index="01 // Background"
-        title="Where modern engineering meets clean web craftsmanship."
-        subtitle="I believe the best digital experiences are built on clean code, bold typography, and intuitive motion."
+        title="About my work."
+        subtitle="I design interfaces, build the software behind them and connect tools with n8n."
       />
 
       {/* Open Editorial Flow */}
@@ -44,7 +44,7 @@ export const About: React.FC = () => {
           className="lg:col-span-7 space-y-6 text-base sm:text-lg text-light-subtext dark:text-dark-subtext leading-relaxed font-light"
         >
           <p>
-            I’m <strong className="text-light-text dark:text-dark-text font-semibold">Dhruv Dobariya</strong>, a Website Developer & UI Designer based in India. I specialize in building high-performance modern websites, bespoke business web applications, and high-impact digital showcases.
+            I’m <strong className="text-light-text dark:text-dark-text font-semibold">Dhruv Dobariya</strong>, a web developer and UI designer in Surat, Gujarat. I build websites, custom software and AI workflows through Digitora Solutions.
           </p>
           <p>
             My work focuses on what truly matters: <span className="text-light-text dark:text-dark-text font-medium">ultra-fast loading speeds, clean responsive layouts, intuitive user journeys, and reliable cloud backends</span>.
@@ -92,7 +92,7 @@ export const About: React.FC = () => {
                 Focus Areas
               </span>
               <p className="font-display font-light text-base text-light-text dark:text-dark-text mt-0.5">
-                Website Development • Full-Stack Web • UI/UX Design
+                Web Development • UI/UX Design • AI Automation
               </p>
             </div>
 

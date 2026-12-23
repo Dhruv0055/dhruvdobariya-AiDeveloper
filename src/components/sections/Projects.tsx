@@ -5,7 +5,7 @@ import { ProjectModal } from "../ui/ProjectModal";
 import { ProjectThumbnail } from "../ui/ProjectThumbnail";
 import { projects } from "../../data/projects";
 import type { Project } from "../../types";
-import { ExternalLink, ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
+import { ExternalLink, ArrowUpRight, Clock } from "lucide-react";
 import { Magnetic } from "../ui/Magnetic";
 
 const customEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -92,12 +92,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, idx, onSelect }) => 
           {isLive ? (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 font-mono text-[10px]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live App
+              {project.status}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 font-mono text-[10px]">
               <Clock className="w-3 h-3 text-amber-500" />
-              Featured Architecture
+              {project.status}
             </span>
           )}
         </div>
@@ -114,7 +114,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, idx, onSelect }) => 
         <div className="space-y-2 pt-1">
           {project.highlights.slice(0, 2).map((highlight, i) => (
             <div key={i} className="flex items-start gap-2.5 text-xs text-light-subtext dark:text-dark-subtext">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <span aria-hidden="true">•</span>
               <span className="font-light">{highlight}</span>
             </div>
           ))}
@@ -149,7 +149,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, idx, onSelect }) => 
           ) : (
             <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 font-mono text-xs font-normal">
               <Clock className="w-3.5 h-3.5" />
-              <span>Architecture Preview</span>
+              <span>{project.category}</span>
             </span>
           )}
 
@@ -173,8 +173,8 @@ export const Projects: React.FC = () => {
     <section id="projects" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         index="03 // Featured Works"
-        title="Recent websites & web applications."
-        subtitle="Explore bespoke client platforms, business websites, and full-stack software built with sub-second performance, responsiveness, and clean motion."
+        title="Websites, software & automation."
+        subtitle="Explore my website projects, QR ordering system and n8n invoice workflow."
       />
 
       {/* Spacious Editorial Showcase List with Parallax Float */}

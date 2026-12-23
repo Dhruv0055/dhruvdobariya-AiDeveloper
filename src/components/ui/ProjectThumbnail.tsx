@@ -24,7 +24,7 @@ export const ProjectThumbnail: React.FC<ProjectThumbnailProps> = ({ projectId, t
             </span>
           </div>
           <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-medium flex items-center gap-1">
-            <Coffee className="w-3 h-3" /> Live Dine-In POS
+            <Coffee className="w-3 h-3" /> Architecture preview
           </span>
         </div>
 
@@ -69,6 +69,17 @@ export const ProjectThumbnail: React.FC<ProjectThumbnailProps> = ({ projectId, t
     );
   }
 
+  if(projectId==="ai-invoice-processing-lab") return (
+    <div className="aspect-[16/10] bg-neutral-900 text-white p-8 flex flex-col justify-center gap-5">
+      <p className="font-mono text-xs text-accent">n8n / 18 nodes</p>
+      <p className="text-2xl font-display">{title}</p>
+      <ol className="space-y-2 text-sm text-neutral-300">
+        <li>01 · Upload a PDF invoice</li>
+        <li>02 · Extract fields with Gemini or local rules</li>
+        <li>03 · Check totals and flag discrepancies</li>
+      </ol>
+    </div>
+  );
   // Fallback / Other
   return (
     <div className="relative w-full aspect-[16/10] rounded-2xl bg-neutral-900 border border-white/10 overflow-hidden flex items-center justify-center p-5">

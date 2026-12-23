@@ -10,7 +10,7 @@ export const AiAssistant: React.FC = () => {
     {
       id: "1",
       sender: "assistant",
-      text: "Hello! I am Dhruv's virtual assistant. Ask me anything about his web development stack, live client projects (Jivani Skin Clinic, Mahadev Fitness, Praval Jewels), or availability.",
+      text: "Hello! I am Dhruv's virtual assistant. Ask me anything about his web development stack, projects, n8n workflows, or availability.",
       timestamp: "Just now"
     }
   ]);
@@ -35,6 +35,10 @@ export const AiAssistant: React.FC = () => {
 
   const generateAnswer = (query: string): string => {
     const q = query.toLowerCase();
+    if (q.includes("zync")) return aiResponses.zync;
+    if (/invoice|n8n/.test(q)) return aiResponses.invoice;
+    if (/cafe|qr |dine/.test(q)) return aiResponses.cafe;
+    if (/services|automation|chatbot/.test(q)) return aiResponses.services;
     if (q.includes("jivani") || q.includes("skin") || q.includes("clinic") || q.includes("doctor") || q.includes("ruchi")) {
       return aiResponses.jivani || aiResponses.projects;
     }

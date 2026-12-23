@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "../../types";
-import { X, CheckCircle2, Cpu, Zap, Layers, Sparkles, ArrowUpRight } from "lucide-react";
+import { X, Cpu, Zap, Layers, ArrowUpRight } from "lucide-react";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -64,7 +64,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 {project.category}
               </span>
               <span className="font-mono text-[11px] text-light-subtext dark:text-dark-subtext">
-                {project.year}
+                {project.status}
               </span>
             </div>
 
@@ -120,8 +120,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {/* Overview & Description */}
             <div className="space-y-2.5">
               <h3 className="text-xs font-mono uppercase tracking-wider text-light-subtext dark:text-dark-subtext flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-accent" />
-                Overview & Impact
+                
+                Overview
               </h3>
               <p className="text-sm sm:text-base text-light-text/90 dark:text-dark-text/90 leading-relaxed font-light">
                 {project.longDescription}
@@ -132,9 +132,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <div className="space-y-3">
               <h3 className="text-xs font-mono uppercase tracking-wider text-light-subtext dark:text-dark-subtext flex items-center gap-2">
                 <Zap className="w-3.5 h-3.5 text-amber-500" />
-                Key Metrics
+                Challenge & Solution
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.metrics.map((metric, i) => (
                   <div
                     key={i}
@@ -160,7 +160,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     key={i}
                     className="flex items-start gap-3 p-3 rounded-xl bg-light-card/40 dark:bg-white/[0.02] border border-light-border/60 dark:border-white/5"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span aria-hidden="true">•</span>
                     <span className="text-xs sm:text-sm text-light-text/80 dark:text-dark-text/80 font-light leading-relaxed">
                       {highlight}
                     </span>
@@ -204,13 +204,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-mono font-normal bg-accent text-white hover:opacity-90 shadow-lg shadow-accent/20 transition-all hover:scale-[1.02]"
               >
-                <span>Visit Live Website</span>
+                <span>{project.status === "Demonstration" ? "Open demo" : "Visit Live Website"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             ) : (
               <span className="font-mono text-xs text-amber-500/90 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                Featured Architecture (Not Live)
+                {project.status}
               </span>
             )}
           </div>
